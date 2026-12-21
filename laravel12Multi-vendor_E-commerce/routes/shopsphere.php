@@ -3,6 +3,12 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ShopSphere\PageController;
 
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [PageController::class, 'auth'])->defaults('page', 'Login')->name('login');
+    Route::get('/register', [PageController::class, 'auth'])->defaults('page', 'Register')->name('register');
+    Route::get('/forgot-password', [PageController::class, 'auth'])->defaults('page', 'ForgotPassword')->name('password.request');
+});
+
 /*
 |--------------------------------------------------------------------------
 | ShopSphere frontend routes (GET pages only)
@@ -34,15 +40,8 @@ Route::name('shopsphere.')->group(function () {
     Route::get('/faq', [PageController::class, 'store'])->defaults('page', 'Faq')->name('faq');
     Route::get('/sell', [PageController::class, 'store'])->defaults('page', 'BecomeSeller')->name('sell');
 
-    // Auth screens (if you use Breeze/Fortify, point their views at these pages instead)
-    Route::middleware('guest')->group(function () {
-        Route::get('/login', [PageController::class, 'auth'])->defaults('page', 'Login')->name('login');
-        Route::get('/register', [PageController::class, 'auth'])->defaults('page', 'Register')->name('register');
-        Route::get('/forgot-password', [PageController::class, 'auth'])->defaults('page', 'ForgotPassword')->name('password.request');
-    });
-
     // Customer account
-    Route::middleware('auth')->prefix('account')->name('account.')->group(function () {
+    Route::middleware(config('shopsphere.mode') === 'server' ? ['auth'] : [])->prefix('account')->name('account.')->group(function () {
         Route::get('/', [PageController::class, 'account'])->defaults('page', 'Dashboard')->name('dashboard');
         Route::get('/orders', [PageController::class, 'account'])->defaults('page', 'Orders')->name('orders');
         Route::get('/orders/{number}', [PageController::class, 'account'])->defaults('page', 'OrderDetail')->name('orders.show');
@@ -51,7 +50,7 @@ Route::name('shopsphere.')->group(function () {
     });
 
     // Vendor panel — add your own role middleware, e.g. ->middleware(['auth', 'role:vendor'])
-    Route::middleware('auth')->prefix('vendor')->name('vendor.')->group(function () {
+    Route::middleware(config('shopsphere.mode') === 'server' ? ['auth'] : [])->prefix('vendor')->name('vendor.')->group(function () {
         Route::get('/', [PageController::class, 'vendor'])->defaults('page', 'Dashboard')->name('dashboard');
         Route::get('/products', [PageController::class, 'vendor'])->defaults('page', 'Products')->name('products');
         Route::get('/products/create', [PageController::class, 'vendor'])->defaults('page', 'ProductForm')->name('products.create');
@@ -64,7 +63,7 @@ Route::name('shopsphere.')->group(function () {
     });
 
     // Admin panel — add your own role middleware, e.g. ->middleware(['auth', 'role:admin'])
-    Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::middleware(config('shopsphere.mode') === 'server' ? ['auth'] : [])->prefix('admin')->name('admin.')->group(function () {
         foreach (['' => 'Dashboard', 'orders' => 'Orders', 'products' => 'Products', 'vendors' => 'Vendors', 'customers' => 'Customers', 'categories' => 'Categories', 'payouts' => 'Payouts', 'coupons' => 'Coupons', 'settings' => 'Settings'] as $uri => $page) {
             Route::get('/' . $uri, [PageController::class, 'admin'])->defaults('page', $page)->name($uri === '' ? 'dashboard' : $uri);
         }

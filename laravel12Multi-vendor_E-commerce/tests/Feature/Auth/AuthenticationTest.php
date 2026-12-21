@@ -17,6 +17,15 @@ class AuthenticationTest extends TestCase
         $response->assertStatus(200);
     }
 
+    public function test_demo_guest_account_renders_for_client_side_guard(): void
+    {
+        config(['shopsphere.mode' => 'demo']);
+
+        $response = $this->get('/account');
+
+        $response->assertOk();
+    }
+
     public function test_users_can_authenticate_using_the_login_screen(): void
     {
         $user = User::factory()->create();
