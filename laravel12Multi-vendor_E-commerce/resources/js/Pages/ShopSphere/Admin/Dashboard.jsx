@@ -7,7 +7,7 @@ import { products, vendors, categories } from '@/ShopSphere/data/catalog';
 import { orders, customers, monthlySeries, vendorApplications } from '@/ShopSphere/data/ops';
 import { url } from '@/ShopSphere/lib/routes';
 import { useVersion } from '@/ShopSphere/lib/store';
-import { money, date, compact } from '@/ShopSphere/lib/format';
+import { money, date, compactMoney } from '@/ShopSphere/lib/format';
 
 export default function AdminDashboard() {
   useVersion();
@@ -22,17 +22,17 @@ export default function AdminDashboard() {
     <DashboardLayout role="admin" title="Marketplace overview" sub={`Updated ${date(new Date(), { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`}
       actions={<Link href={url.adminOrders()} className="btn"><Icon name="box" size="sm" />Manage orders</Link>}>
       <div className="stats">
-        <StatCard label="GMV this month" value={'$' + compact(thisM)} icon="trend" delta={Math.round(((thisM - lastM) / lastM) * 100)} />
-        <StatCard label="Commission earned" value={'$' + compact(thisM * 0.11)} icon="percent" tone="ok" delta={Math.round(((thisM - lastM) / lastM) * 100)} />
+        <StatCard label="GMV this month" value={compactMoney(thisM)} icon="trend" delta={Math.round(((thisM - lastM) / lastM) * 100)} />
+        <StatCard label="Commission earned" value={compactMoney(thisM * 0.11)} icon="percent" tone="ok" delta={Math.round(((thisM - lastM) / lastM) * 100)} />
         <StatCard label="Orders (30 days)" value={orders.filter(o => Date.now() - new Date(o.date) < 30 * 864e5).length} icon="box" tone="info" />
         <StatCard label="Customers" value={customers.length} icon="users" tone="warn" />
       </div>
       <div className="dgrid">
         <div className="card">
-          <div className="card-h"><h3>Gross merchandise value</h3><div className="legend"><span><i style={{ background: 'var(--brand)' }} />This year · {'$' + compact(gmv)}</span><span><i style={{ background: 'var(--ink-3)' }} />Last year</span></div></div>
-          <AreaChart data={series} compare={prev} format={v => '$' + compact(v)} />
+          <div className="card-h"><h3>Gross merchandise value</h3><div className="legend"><span><i style={{ background: 'var(--brand)' }} />This year · {compactMoney(gmv)}</span><span><i style={{ background: 'var(--ink-3)' }} />Last year</span></div></div>
+          <AreaChart data={series} compare={prev} format={v => compactMoney(v)} />
         </div>
-        <div className="card"><h3>Sales by category</h3><Donut data={catShare.slice(0, 6)} center={'$' + compact(catShare.reduce((s, c) => s + c.value, 0))} sub="all-time" /></div>
+        <div className="card"><h3>Sales by category</h3><Donut data={catShare.slice(0, 6)} center={compactMoney(catShare.reduce((s, c) => s + c.value, 0))} sub="all-time" /></div>
       </div>
       <div className="dgrid" style={{ gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)' }}>
         <div className="card">
@@ -46,7 +46,7 @@ export default function AdminDashboard() {
         </div>
         <div className="card">
           <div className="card-h"><h3>Top sellers</h3><Link href={url.adminVendors()} className="link small">All vendors</Link></div>
-          {topV.map(v => <div key={v.id} className="row" style={{ padding: '8px 0', borderBottom: '1px solid var(--line)' }}><VendorLogo vendor={v} /><div className="grow"><b className="small">{v.name}</b><div className="muted small">{v.products} products · {v.rating} ★</div></div><b>{'$' + compact(v.sales * 92)}</b></div>)}
+          {topV.map(v => <div key={v.id} className="row" style={{ padding: '8px 0', borderBottom: '1px solid var(--line)' }}><VendorLogo vendor={v} /><div className="grow"><b className="small">{v.name}</b><div className="muted small">{v.products} products · {v.rating} ★</div></div><b>{compactMoney(v.sales * 92)}</b></div>)}
         </div>
       </div>
       <div className="card">

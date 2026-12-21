@@ -51,8 +51,8 @@ function CouponForm({ initial, onSave, onCancel }) {
       <Input label="Code" value={f.code} onChange={set('code')} disabled={!!initial.original} placeholder="SPRING15" />
       <div className="grid-2">
         <Field label="Type"><select className="input" value={f.type} onChange={set('type')}><option value="percent">Percentage</option><option value="fixed">Fixed amount</option><option value="shipping">Free shipping</option></select></Field>
-        {f.type !== 'shipping' && <Input label={f.type === 'percent' ? 'Percent off' : 'Amount off ($)'} type="number" min="0" value={f.value} onChange={set('value')} />}
-        <Input label="Minimum spend ($)" type="number" min="0" value={f.min} onChange={set('min')} />
+        {f.type !== 'shipping' && <Input label={f.type === 'percent' ? 'Percent off' : 'Amount off (৳)'} type="number" min="0" value={f.value} onChange={set('value')} />}
+        <Input label="Minimum spend (৳)" type="number" min="0" value={f.min} onChange={set('min')} />
         <Input label="Expires" type="date" value={f.expires} onChange={set('expires')} />
       </div>
       <Switch checked={f.active} onChange={v => setF({ ...f, active: v })} label="Active" />

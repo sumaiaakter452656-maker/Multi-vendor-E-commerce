@@ -12,7 +12,7 @@ const config = {
   // 'server' → actions POST to the Laravel routes in laravel/routes/shopsphere.php
   //            and pages render the props your controllers pass.
   mode: 'demo',
-  currency: { code: 'USD', symbol: '$', locale: 'en-US' },
+  currency: { code: 'BDT', symbol: '৳', locale: 'en-US' },
   freeShippingThreshold: 75,
   taxRate: 0.05,
   commissionRate: 0.10,

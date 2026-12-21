@@ -158,8 +158,8 @@ export function ratingBreakdown(product) {
 
 export const coupons = [
   { code: 'WELCOME10', type: 'percent', value: 10, min: 0, description: '10% off your first order', active: true, uses: 1824, expires: new Date(now + 60 * day).toISOString() },
-  { code: 'SHIPFREE', type: 'shipping', value: 0, min: 30, description: 'Free shipping on orders over $30', active: true, uses: 3310, expires: new Date(now + 30 * day).toISOString() },
-  { code: 'SAVE25', type: 'fixed', value: 25, min: 150, description: '$25 off orders over $150', active: true, uses: 642, expires: new Date(now + 14 * day).toISOString() },
+  { code: 'SHIPFREE', type: 'shipping', value: 0, min: 30, description: 'Free shipping on orders over ৳30', active: true, uses: 3310, expires: new Date(now + 30 * day).toISOString() },
+  { code: 'SAVE25', type: 'fixed', value: 25, min: 150, description: '৳25 off orders over ৳150', active: true, uses: 642, expires: new Date(now + 14 * day).toISOString() },
   { code: 'SUMMER20', type: 'percent', value: 20, min: 50, description: 'Seasonal 20% off', active: false, uses: 5120, expires: new Date(now - 40 * day).toISOString() },
 ];
 
@@ -172,7 +172,7 @@ export const shippingMethods = [
 export const paymentMethods = [
   { id: 'card', name: 'Credit / debit card', note: 'Visa, Mastercard, Amex — processed by your payment provider' },
   { id: 'wallet', name: 'Digital wallet', note: 'PayPal, Apple Pay or Google Pay' },
-  { id: 'cod', name: 'Cash on delivery', note: 'Pay when your parcels arrive (+$2.00 fee)' },
+  { id: 'cod', name: 'Cash on delivery', note: 'Pay when your parcels arrive (+৳2.00 fee)' },
 ];
 
 // ---------------- Query helpers (client-side; mirror these in your controllers) ----------------

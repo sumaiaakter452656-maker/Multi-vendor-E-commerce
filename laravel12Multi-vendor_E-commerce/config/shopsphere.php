@@ -5,8 +5,8 @@ return [
     'appName' => env('APP_NAME', 'ShopSphere'),
     'mode' => env('SHOPSPHERE_MODE', 'demo'), // 'demo' | 'server'
     'currency' => [
-        'code' => env('SHOPSPHERE_CURRENCY', 'USD'),
-        'symbol' => env('SHOPSPHERE_CURRENCY_SYMBOL', '$'),
+        'code' => env('SHOPSPHERE_CURRENCY', 'BDT'),
+        'symbol' => env('SHOPSPHERE_CURRENCY_SYMBOL', '৳'),
         'locale' => env('SHOPSPHERE_LOCALE', 'en-US'),
     ],
     'freeShippingThreshold' => (float) env('SHOPSPHERE_FREE_SHIPPING', 75),

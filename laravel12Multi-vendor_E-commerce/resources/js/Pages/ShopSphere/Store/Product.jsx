@@ -134,7 +134,7 @@ function ProductView({ p, givenReviews, givenRelated }) {
             </tbody></table>}
             {tab === 'reviews' && <Reviews p={p} reviews={reviews} />}
             {tab === 'ship' && <div style={{ maxWidth: 760 }} className="stack">
-              <div className="perk"><span className="ic"><Icon name="truck" /></span><div><b>Delivery</b><span>Standard 4–6 business days ($5.99, free over $75). Express 1–2 days ($14.99). Ships from {v.city}.</span></div></div>
+              <div className="perk"><span className="ic"><Icon name="truck" /></span><div><b>Delivery</b><span>Standard 4–6 business days (৳5.99, free over ৳75). Express 1–2 days (৳14.99). Ships from {v.city}.</span></div></div>
               <div className="perk"><span className="ic"><Icon name="refresh" /></span><div><b>Returns</b><span>Return within 30 days of delivery in original condition. Start a return from your order page.</span></div></div>
               <div className="perk"><span className="ic"><Icon name="shield" /></span><div><b>Buyer guarantee</b><span>Covered from checkout to delivery. If something goes wrong, ShopSphere support steps in.</span></div></div>
             </div>}

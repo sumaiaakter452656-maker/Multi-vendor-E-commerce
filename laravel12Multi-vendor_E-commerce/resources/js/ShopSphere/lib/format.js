@@ -1,15 +1,17 @@
 import config from '../config';
 
+export const currencySymbol = config.currency.symbol;
 let fmt;
 export function money(v) {
   if (!fmt) {
-    try { fmt = new Intl.NumberFormat(config.currency.locale, { style: 'currency', currency: config.currency.code }); }
+    try { fmt = new Intl.NumberFormat(config.currency.locale, { style: 'currency', currency: config.currency.code, currencyDisplay: 'narrowSymbol' }); }
     catch { fmt = { format: n => config.currency.symbol + Number(n).toFixed(2) }; }
   }
   return fmt.format(Number(v) || 0);
 }
 export const num = v => new Intl.NumberFormat('en-US').format(Math.round(Number(v) || 0));
 export const compact = v => new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(Number(v) || 0);
+export const compactMoney = v => currencySymbol + compact(v);
 export const pct = (a, b) => (b ? Math.round((1 - a / b) * 100) : 0);
 export function date(d, opts = { month: 'short', day: 'numeric', year: 'numeric' }) {
   const x = d instanceof Date ? d : new Date(d);

@@ -9,7 +9,7 @@ import { payouts as allPayouts, monthlySeries } from '@/ShopSphere/data/ops';
 import { useVersion, bump } from '@/ShopSphere/lib/store';
 import { useUser } from '@/ShopSphere/lib/auth';
 import { submit, toast } from '@/ShopSphere/lib/actions';
-import { money, date, compact } from '@/ShopSphere/lib/format';
+import { money, date, compactMoney } from '@/ShopSphere/lib/format';
 
 export default function Earnings() {
   useVersion();
@@ -40,7 +40,7 @@ export default function Earnings() {
         <StatCard label="Paid out (last 3 months)" value={money(paid)} icon="check" />
         <StatCard label="Commission rate" value={`${Math.round(v.commission * 100)}%`} icon="percent" tone="info" />
       </div>
-      <div className="card"><div className="card-h"><h3>Net earnings by month</h3><span className="muted small">After commission</span></div><BarChart data={series} format={x => '$' + compact(x)} /></div>
+      <div className="card"><div className="card-h"><h3>Net earnings by month</h3><span className="muted small">After commission</span></div><BarChart data={series} format={x => compactMoney(x)} /></div>
       <div><h3>Payout history</h3>
         <DataTable rows={rows} searchKeys={['id', 'method']} filters={[['completed', 'Completed'], ['pending', 'Pending'], ['scheduled', 'Scheduled']]}
           columns={[

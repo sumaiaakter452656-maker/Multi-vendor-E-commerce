@@ -41,7 +41,7 @@ export default function VendorSettings() {
           <div className="grid-3">
             <Input label="Handling time (days)" type="number" min="0" value={f.handling} onChange={set('handling')} />
             <Input label="Delivery estimate shown" value={f.shipsIn} onChange={set('shipsIn')} />
-            <Input label="Free shipping over ($)" type="number" min="0" value={f.freeOver} onChange={set('freeOver')} />
+            <Input label="Free shipping over (৳)" type="number" min="0" value={f.freeOver} onChange={set('freeOver')} />
           </div>
           <Switch checked={f.vacation} onChange={x => setF({ ...f, vacation: x })} label="Vacation mode — pause new orders" />
         </div>}

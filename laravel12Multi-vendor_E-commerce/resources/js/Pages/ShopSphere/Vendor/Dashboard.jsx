@@ -9,7 +9,7 @@ import { vendorOrders, monthlySeries } from '@/ShopSphere/data/ops';
 import { url } from '@/ShopSphere/lib/routes';
 import { useVersion } from '@/ShopSphere/lib/store';
 import { useUser } from '@/ShopSphere/lib/auth';
-import { money, date, compact } from '@/ShopSphere/lib/format';
+import { money, date, compactMoney } from '@/ShopSphere/lib/format';
 
 export default function VendorDashboard() {
   useVersion();
@@ -35,7 +35,7 @@ export default function VendorDashboard() {
         <StatCard label="Store rating" value={`${v.rating} ★`} icon="star" tone="ok" />
       </div>
       <div className="dgrid">
-        <div className="card"><div className="card-h"><h3>Sales — last 12 months</h3><span className="muted small">Total {money(series.reduce((s, d) => s + d.value, 0))}</span></div><AreaChart data={series} format={v => '$' + compact(v)} /></div>
+        <div className="card"><div className="card-h"><h3>Sales — last 12 months</h3><span className="muted small">Total {money(series.reduce((s, d) => s + d.value, 0))}</span></div><AreaChart data={series} format={v => compactMoney(v)} /></div>
         <div className="card"><h3>Orders by status</h3><Donut data={byStatus} center={ords.length} sub="orders" /></div>
       </div>
       <div className="dgrid">
@@ -52,7 +52,7 @@ export default function VendorDashboard() {
       </div>
       <div className="card">
         <h3>Top products by revenue</h3>
-        {top.map(p => <div key={p.id} className="hbar"><span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span><span className="bar"><i style={{ width: `${(p.sold * p.price / maxRev) * 100}%` }} /></span><b className="num">{'$' + compact(p.sold * p.price)}</b></div>)}
+        {top.map(p => <div key={p.id} className="hbar"><span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span><span className="bar"><i style={{ width: `${(p.sold * p.price / maxRev) * 100}%` }} /></span><b className="num">{compactMoney(p.sold * p.price)}</b></div>)}
       </div>
     </DashboardLayout>
   );
