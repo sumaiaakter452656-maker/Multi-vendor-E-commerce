@@ -16,29 +16,34 @@ use Inertia\Response;
  */
 class PageController extends Controller
 {
-    public function store(Request $request, string $page): Response
+        public function store(Request $request): Response
     {
+        $page = $request->route('page');
         return $this->render("Store/{$page}", $request);
     }
 
-    public function auth(Request $request, string $page): Response
+    public function account(Request $request): Response
     {
-        return $this->render("Auth/{$page}", $request, ['status' => session('status')]);
-    }
-
-    public function account(Request $request, string $page): Response
-    {
+        $page = $request->route('page');
         return $this->render("Account/{$page}", $request);
     }
 
-    public function vendor(Request $request, string $page): Response
+    public function vendor(Request $request): Response
     {
+        $page = $request->route('page');
         return $this->render("Vendor/{$page}", $request);
     }
 
-    public function admin(Request $request, string $page): Response
+    public function auth(Request $request): Response
     {
-        return $this->render("Admin/{$page}", $request);
+        return $this->render("Auth/{$request->route('page')}", $request, ['status' => session('status')]);
+    }
+
+   
+
+    public function admin(Request $request): Response
+    {
+        return $this->render("Admin/{$request->route('page')}", $request);
     }
 
     private function render(string $component, Request $request, array $extra = []): Response

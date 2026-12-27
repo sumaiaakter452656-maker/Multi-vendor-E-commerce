@@ -11,7 +11,7 @@ const config = {
   //            and localStorage (no backend needed).
   // 'server' → actions POST to the Laravel routes in laravel/routes/shopsphere.php
   //            and pages render the props your controllers pass.
-  mode: 'demo',
+  mode: 'server',
   currency: { code: 'BDT', symbol: '৳', locale: 'en-US' },
   freeShippingThreshold: 75,
   taxRate: 0.05,

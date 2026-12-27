@@ -1,3 +1,4 @@
+import { useUser } from '@/ShopSphere/lib/auth';
 import { Link, router, usePage } from '@inertiajs/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from './Icon';
@@ -68,7 +69,7 @@ function SearchBox() {
 }
 
 function AccountMenu() {
-  const user = useStore(s => s.user);
+  const user = useUser();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   useEffect(() => {
@@ -100,7 +101,7 @@ export default function Header() {
   const wishCount = useStore(s => s.wishlist.length);
   const cmpCount = useStore(s => s.compare.length);
   const theme = useStore(s => s.theme);
-  const user = useStore(s => s.user);
+  const user = useUser();
   const [mega, setMega] = useState(false);
   const [mobile, setMobile] = useState(false);
   useEffect(() => { setMega(false); setMobile(false); }, [cur]);

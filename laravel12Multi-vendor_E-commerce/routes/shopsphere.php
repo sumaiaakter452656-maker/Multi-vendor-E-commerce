@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\SellerController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ShopSphere\PageController;
 
@@ -38,8 +39,8 @@ Route::name('shopsphere.')->group(function () {
     Route::get('/about', [PageController::class, 'store'])->defaults('page', 'About')->name('about');
     Route::get('/contact', [PageController::class, 'store'])->defaults('page', 'Contact')->name('contact');
     Route::get('/faq', [PageController::class, 'store'])->defaults('page', 'Faq')->name('faq');
-    Route::get('/sell', [PageController::class, 'store'])->defaults('page', 'BecomeSeller')->name('sell');
-
+ Route::post('/sell', [SellerController::class, 'store'])
+    ->name('seller.store');
     // Customer account
     Route::middleware(config('shopsphere.mode') === 'server' ? ['auth'] : [])->prefix('account')->name('account.')->group(function () {
         Route::get('/', [PageController::class, 'account'])->defaults('page', 'Dashboard')->name('dashboard');
@@ -50,7 +51,7 @@ Route::name('shopsphere.')->group(function () {
     });
 
     // Vendor panel — add your own role middleware, e.g. ->middleware(['auth', 'role:vendor'])
-    Route::middleware(config('shopsphere.mode') === 'server' ? ['auth'] : [])->prefix('vendor')->name('vendor.')->group(function () {
+    Route::middleware(config('shopsphere.mode') === 'server' ? ['auth', 'role:vendor'] : [])->prefix('vendor')->name('vendor.')->group(function () {                
         Route::get('/', [PageController::class, 'vendor'])->defaults('page', 'Dashboard')->name('dashboard');
         Route::get('/products', [PageController::class, 'vendor'])->defaults('page', 'Products')->name('products');
         Route::get('/products/create', [PageController::class, 'vendor'])->defaults('page', 'ProductForm')->name('products.create');
@@ -63,7 +64,7 @@ Route::name('shopsphere.')->group(function () {
     });
 
     // Admin panel — add your own role middleware, e.g. ->middleware(['auth', 'role:admin'])
-    Route::middleware(config('shopsphere.mode') === 'server' ? ['auth'] : [])->prefix('admin')->name('admin.')->group(function () {
+       Route::middleware(config('shopsphere.mode') === 'server' ? ['auth', 'role:admin'] : [])->prefix('admin')->name('admin.')->group(function () {
         foreach (['' => 'Dashboard', 'orders' => 'Orders', 'products' => 'Products', 'vendors' => 'Vendors', 'customers' => 'Customers', 'categories' => 'Categories', 'payouts' => 'Payouts', 'coupons' => 'Coupons', 'settings' => 'Settings'] as $uri => $page) {
             Route::get('/' . $uri, [PageController::class, 'admin'])->defaults('page', $page)->name($uri === '' ? 'dashboard' : $uri);
         }
