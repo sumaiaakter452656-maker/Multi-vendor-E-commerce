@@ -3,7 +3,7 @@
 // Shared with the frontend as window.ShopSphereConfig (see integration-snippets/app.blade.head.txt).
 return [
     'appName' => env('APP_NAME', 'ShopSphere'),
-    'mode' => env('SHOPSPHERE_MODE', 'demo'), // 'demo' | 'server'
+    'mode' => env('SHOPSPHERE_MODE', 'server'), // 'demo' | 'server'
     'currency' => [
         'code' => env('SHOPSPHERE_CURRENCY', 'BDT'),
         'symbol' => env('SHOPSPHERE_CURRENCY_SYMBOL', '৳'),
